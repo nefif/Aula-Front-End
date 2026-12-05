@@ -4,29 +4,12 @@ import Navbar from "../components/Navbar";
 import BarraUsuario from "../components/BarraUsuario";
 
 function ListaTarefas() {
-  const [tarefas, setTarefas] = useState([
-    {
-      id: 1001,
-      titulo: "Estudar",
-      descricao: "Estudar cap 3",
-      status: "Concluída",
-      prioridade: "alta",
-    },
-    {
-      id: 1002,
-      titulo: "Estudar",
-      descricao: "Estudar cap 3",
-      status: "Bloqueado",
-      prioridade: "alta",
-    },
-    {
-      id: 1002,
-      titulo: "Estudar",
-      descricao: "Estudar cap 3",
-      status: "Em Andamento",
-      prioridade: "alta",
-    },
-  ]);
+  const [tarefas, setTarefas] = useState([]);
+
+  const [titulo, setTitulo] = useState("");
+  const [descricao, setDescricao] = useState("");
+  const [prioridade, setPrioridade] = useState("");
+  const [status, setStatus] = useState("");
 
   return (
     <div>
@@ -38,20 +21,38 @@ function ListaTarefas() {
 
         <form onSubmit="" className="row g-2 mb-4">
           <div className="col-md-3">
-            <input className="form-control" placeholder="Título" />
+            <input
+              className="form-control"
+              placeholder="Título"
+              value={titulo}
+              onChange={(e) => setTitulo(e.target.value)}
+            />
           </div>
           <div className="col-md-3">
-            <input className="form-control" placeholder="Descrição" />
+            <input
+              className="form-control"
+              placeholder="Descrição"
+              value={descricao}
+              onChange={(e) => setDescricao(e.target.value)}
+            />
           </div>
           <div className="col-md-2">
-            <select className="form-select">
+            <select
+              className="form-select"
+              value={prioridade}
+              onChange={(e) => setPrioridade(e.target.value)}
+            >
               <option value="Baixa">Baixa</option>
               <option value="Média">Média</option>
               <option value="Alta">Alta</option>
             </select>
           </div>
           <div className="col-md-2">
-            <select className="form-select">
+            <select
+              className="form-select"
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >
               <option value="Pendente">Pendente</option>
               <option value="Em Andamento">Em Andamento</option>
               <option value="Concluída">Concluída</option>

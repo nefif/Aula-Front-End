@@ -25,6 +25,8 @@ function TarefaCard({titulo, descricao, prioridade, status}) {
           <p className="mb-2">
           <span className={`badge bg-${corStatus(status)}`}>{status}</span>
           </p>
+          <button class="btn btn-warning btn-sm me-2">Editar</button>
+          <button class="btn btn-danger btn-sm">Excluir</button>
         </div>
       </div>
     </div>
