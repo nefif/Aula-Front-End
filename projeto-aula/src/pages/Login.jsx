@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
 
@@ -6,6 +7,7 @@ function Login() {
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
   const [sucesso, setSucesso] = useState('')
+  const navigate = useNavigate()
 
   function handleSubmit(e){
     e.preventDefault()
@@ -18,6 +20,8 @@ function Login() {
     setErro('')
     setSucesso('Login realizado com sucesso!')
     console.log('Login Enviado')
+    navigate('/area-trabalho')
+
   }
 
   return (
