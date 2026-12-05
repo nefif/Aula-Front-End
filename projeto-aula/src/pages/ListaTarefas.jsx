@@ -10,6 +10,92 @@ function ListaTarefas() {
   const [descricao, setDescricao] = useState("");
   const [prioridade, setPrioridade] = useState("");
   const [status, setStatus] = useState("");
+  const [tarefaEmEdicaoId, setTarefaEmEdicaoId] = useState(null);
+
+  const emEdicao = tarefaEmEdicaoId !== null;
+
+  function limparFormulario() {
+    setTitulo("");
+    setDescricao("");
+    setPrioridade("Baixa");
+    setStatus("Pendente");
+    setTarefaEmEdicaoId(null);
+  }
+
+  function handleSalvar(e) {
+    e.preventDefault();
+    if (titulo.trim() === "") {
+      alert("Informe um titulo.");
+      return;
+    }
+    if (tarefaEmEdicaoId === null) {
+      const novaTarefa = {
+        id: Date.now(),
+        titulo,
+        descricao,
+        prioridade,
+        status,
+      };
+      setTarefas([...tarefas, novaTarefa]);
+    } else {
+      setTarefas(
+        tarefas.map((tarefa) =>
+          tarefa.id === tarefaEmEdicaoId
+            ? { ...tarefa, titulo, descricao, prioridade, status }
+            : tarefa,
+        ),
+      );
+    }
+    limparFormulario();
+  }
+
+  function handleEditar(id) {
+    const tarefa = tarefas.find((t) => t.id === id);
+    setTitulo(tarefa.titulo);
+    setDescricao(tarefa.descricao);
+    setPrioridade(tarefa.prioridade);
+    setStatus(tarefa.status);
+    setTarefaEmEdicaoId(id);
+  }
+
+  function handleExcluir(id) {
+    setTarefas(tarefas.filter((tarefa) => tarefa.id !== id));
+    if (tarefaEmEdicaoId === id) {
+      limparFormulario()
+    }
+  }
+
+  function renderTarefa() {
+    if (tarefas === null)
+      return (
+        <p className="" text-muted>
+          Carregando tarefas...
+        </p>
+      );
+
+    if (tarefas.length === 0)
+      return (
+        <p className="" text-muted>
+          Não possui tarefas.
+        </p>
+      );
+
+    return (
+      <div className="row g-3">
+        {tarefas.map((tarefa) => (
+          <TarefaCard
+            key={tarefa.id}
+            titulo={tarefa.titulo}
+            descricao={tarefa.descricao}
+            prioridade={tarefa.prioridade}
+            status={tarefa.status}
+            onEditar={() => handleEditar(tarefa.id)}
+            onExcluir={() => handleExcluir(tarefa.id)}
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -19,7 +105,13 @@ function ListaTarefas() {
       <div className="container mt-4">
         <h1 className="mb-4">Tarefas</h1>
 
-        <form onSubmit="" className="row g-2 mb-4">
+        {emEdicao && (
+          <div className="alert alert-warning py-2">
+            Editando tarefa - altere os campos e clique em 'Salvar'!
+          </div>
+        )}
+
+        <form onSubmit={handleSalvar} className="row g-2 mb-4">
           <div className="col-md-3">
             <input
               className="form-control"
@@ -60,22 +152,21 @@ function ListaTarefas() {
           </div>
           <div className="col-md-2">
             <button className="btn btn-primary w-100" type="submit">
-              + Nova Tarefa
+              {emEdicao ? "Atualizar" : "+ Nova Tarefa"}
             </button>
+            {emEdicao && (
+              <button
+                type="button"
+                className="btn btn-link btn-sm"
+                onClick={limparFormulario}
+              >
+                Cancelar Edição
+              </button>
+            )}
           </div>
         </form>
 
-        <div className="row g-3">
-          {tarefas.map((tarefa) => (
-            <TarefaCard
-              key={tarefa.id}
-              titulo={tarefa.titulo}
-              descricao={tarefa.descricao}
-              prioridade={tarefa.prioridade}
-              status={tarefa.status}
-            />
-          ))}
-        </div>
+        {renderTarefa()}
       </div>
     </div>
   );

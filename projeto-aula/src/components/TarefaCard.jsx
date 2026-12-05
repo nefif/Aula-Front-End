@@ -1,4 +1,4 @@
-function TarefaCard({titulo, descricao, prioridade, status}) {
+function TarefaCard({titulo, descricao, prioridade, status, onEditar, onExcluir}) {
 
   const CORES_STATUS = {
   'Pendente': 'warning',
@@ -25,8 +25,8 @@ function TarefaCard({titulo, descricao, prioridade, status}) {
           <p className="mb-2">
           <span className={`badge bg-${corStatus(status)}`}>{status}</span>
           </p>
-          <button class="btn btn-warning btn-sm me-2">Editar</button>
-          <button class="btn btn-danger btn-sm">Excluir</button>
+          <button class="btn btn-warning btn-sm me-2" onClick={onEditar}>Editar</button>
+          <button class="btn btn-danger btn-sm" onClick={onExcluir}>Excluir</button>
         </div>
       </div>
     </div>
