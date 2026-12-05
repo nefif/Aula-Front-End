@@ -35,8 +35,8 @@ function buscarTarefaPorId(id) {
 
 
 // ==============================================================================
-  // BLOCO 2: ITEM DA LISTA / CARD (futuro componente TaskCard)
-  // Responsável puramente pela geração do HTML de uma única tarefa.
+// BLOCO 2: ITEM DA LISTA / CARD (futuro componente TaskCard)
+// Responsável puramente pela geração do HTML de uma única tarefa.
 // ==============================================================================
 
 function criarHtmlCardTarefa(tarefa) {
@@ -86,7 +86,7 @@ function preencherFormularioParaEdicao(tarefa) {
   document.querySelector("#descricaoTarefa").value = tarefa.descricao || "";
   document.querySelector("#prioridadeTarefa").value = tarefa.prioridade;
   document.querySelector("#statusTarefa").value = tarefa.status;
-  
+
   idTarefaEmEdicao = tarefa.id;
   modalTarefa.show();
 }
@@ -148,7 +148,7 @@ document.querySelector("#listaTarefas").addEventListener("click", function (even
 // Evento: Botão "Salvar Tarefa" dentro do modal
 document.querySelector("#btnSalvarTarefa").addEventListener("click", function () {
   const dados = obterDadosFormulario();
-  
+
   if (dados) {
     adicionarOuAtualizarTarefa(dados);
     renderizarTarefas();
